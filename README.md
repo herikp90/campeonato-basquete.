@@ -106,10 +106,11 @@ Erros sempre voltam em JSON `{ "error": "..." }` (o front depende disso).
 
 ## Supabase
 
-Os campeonatos (copa/br) vão para o Supabase quando o `.env` tem `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`
-(copie de `.env.example`). Antes, rode `supabase/schema.sql` no SQL Editor do projeto. Sem essas variáveis, tudo fica em memória.
-Temporada, liga e saves ainda ficam só em memória.
+Com `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` no `.env` (copie de `.env.example`), tudo é gravado no Supabase:
+campeonatos (`tournaments`), temporadas (`seasons`) e a liga + saves (`game_state`). Antes, rode `supabase/schema.sql`
+inteiro no SQL Editor (as duas partes). Sem essas variáveis, tudo fica em memória.
 
 ## Deploy
 
-Sem persistência em disco nesta fase: reiniciar o servidor zera tudo.
+`render.yaml` configura o serviço no Render (plano gratuito). Defina `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`
+no painel do Render. O plano gratuito "dorme" após alguns minutos sem uso; como o estado fica no Supabase, nada se perde.

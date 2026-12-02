@@ -13,16 +13,23 @@ const TEAM_BY_ID = new Map(TEAMS.map(t => [t.id, t]));
 const PORT = process.env.PORT || 3000;
 const MAX_TOURNAMENTS = +process.env.MAX_TOURNAMENTS || 200;
 
-// Campeonatos (copa/br): vão para o Supabase quando SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY estão no .env;
-// sem elas, ficam em memória (somem ao fechar o servidor).
-// Temporada, liga e saves continuam em memória (ainda não têm tabela no Supabase).
+// Com SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env, tudo é gravado no Supabase:
+// campeonatos (tabela tournaments), temporadas (seasons) e liga + saves (game_state).
+// Sem elas, fica em memória (some ao fechar o servidor).
 const USE_SUPABASE = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
-const store = USE_SUPABASE
-  ? require('./store-supabase').createSupabaseStore()
-  : createMemoryStore({ max: MAX_TOURNAMENTS });
+let store, seasonStore, stateStore = null;
+if (USE_SUPABASE) {
+  const { createSupabaseStore, makeClient } = require('./store-supabase');
+  const client = makeClient();
+  store = createSupabaseStore({ client });
+  seasonStore = createSupabaseStore({ client, table: 'seasons', isDone: SEA.isDone });
+  stateStore = require('./state-supabase').createStateStore({ client });
+} else {
+  store = createMemoryStore({ max: MAX_TOURNAMENTS });
+  seasonStore = createMemoryStore({ max: 100 });
+}
 let league = L.newLeague();
-const seasonStore = createMemoryStore({ max: 100 });
-const saves = [];   // saves anteriores (registro enquanto o servidor está aberto)
+let saves = [];   // saves anteriores (registro enquanto o servidor está aberto)
 const keepSave = (lg, reason) => { saves.push({ id: crypto.randomBytes(5).toString('hex'), reason, startYear: lg.config.startYear, endYear: lg.year, finishedAt: new Date().toISOString(), league: JSON.parse(JSON.stringify(lg)) }); if (saves.length > 20) saves.shift(); };
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
@@ -39,6 +46,31 @@ const summary = t => ({
 const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '50kb' }));
+
+// Liga e saves ficam em variáveis; depois de cada requisição que altera algo, grava no Supabase
+// (só o que mudou, e uma gravação por vez, na ordem).
+const lastSaved = {};
+let persistChain = Promise.resolve();
+const persistState = () => {
+  if (!stateStore) return persistChain;
+  persistChain = persistChain.then(async () => {
+    for (const [key, value] of [['league', league], ['saves', saves]]) {
+      const json = JSON.stringify(value);
+      if (lastSaved[key] === json) continue;
+      await stateStore.save(key, value);
+      lastSaved[key] = json;
+    }
+  }).catch(e => console.error('[estado] falha ao gravar no Supabase:', e.message));
+  return persistChain;
+};
+if (stateStore) app.use('/api', (req, res, next) => {
+  if (req.method !== 'GET') {
+    // espera a gravação terminar antes de responder: o front nunca vê algo que não foi salvo
+    const end = res.end.bind(res);
+    res.end = (...args) => { persistState().then(() => end(...args)); return res; };
+  }
+  next();
+});
 
 // Handlers podem ser async; qualquer erro cai no middleware de erro (JSON) no fim.
 const wrap = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res)).catch(next);
@@ -214,7 +246,20 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error: msg });
 });
 
+// Carrega liga e saves do Supabase (se houver) antes de aceitar requisições.
+async function init() {
+  if (!stateStore) return;
+  const lg = await stateStore.load('league');
+  const sv = await stateStore.load('saves');
+  if (lg) league = lg;
+  if (Array.isArray(sv)) saves = sv;
+  lastSaved.league = JSON.stringify(league); lastSaved.saves = JSON.stringify(saves);
+  if (!lg) await persistState();   // primeira vez: grava a liga inicial
+}
+app.ready = init();
+
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`Campeonato de Basquete rodando em http://localhost:${PORT} (campeonatos: ${USE_SUPABASE ? 'Supabase' : 'em memória'})`));
+  app.ready.then(() => app.listen(PORT, () => console.log(`Campeonato de Basquete rodando em http://localhost:${PORT} (${USE_SUPABASE ? 'gravando no Supabase' : 'em memória'})`)))
+  .catch(e => { console.error('Falha ao iniciar:', e.message); process.exit(1); });
 }
 module.exports = app;

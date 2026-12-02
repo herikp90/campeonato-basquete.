@@ -7,10 +7,10 @@
 
 const E = require('./engine');
 
-const TABLE = 'tournaments';
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
-function createSupabaseStore({ client, log = console } = {}) {
+function createSupabaseStore({ client, log = console, table = 'tournaments', isDone = E.isDone } = {}) {
+  const TABLE = table;
   const sb = client || makeClient();
   const versions = new WeakMap(); // objeto torneio -> versão lida do banco
 
@@ -45,7 +45,7 @@ function createSupabaseStore({ client, log = console } = {}) {
     async create(t) {
       t.updatedAt = new Date().toISOString();
       const { data, error } = await sb.from(TABLE)
-        .insert({ id: t.id, mode: t.mode, data: t, version: 1, champion: t.champion, done: E.isDone(t) })
+        .insert({ id: t.id, mode: t.mode, data: t, version: 1, champion: t.champion, done: isDone(t) })
         .select('version').single();
       if (error) throw dbError('create', error);
       versions.set(t, data.version);
@@ -57,7 +57,7 @@ function createSupabaseStore({ client, log = console } = {}) {
       if (v === undefined) throw fail(500, 'Torneio não veio do banco (versão desconhecida)');
       t.updatedAt = new Date().toISOString();
       const { data, error } = await sb.from(TABLE)
-        .update({ data: t, version: v + 1, champion: t.champion, done: E.isDone(t), updated_at: t.updatedAt })
+        .update({ data: t, version: v + 1, champion: t.champion, done: isDone(t), updated_at: t.updatedAt })
         .eq('id', t.id).eq('version', v)
         .select('version');
       if (error) throw dbError('save', error);
@@ -83,4 +83,4 @@ function makeClient() {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-module.exports = { createSupabaseStore };
+module.exports = { createSupabaseStore, makeClient };
