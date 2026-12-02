@@ -1,0 +1,354 @@
+[
+ {
+  "id": 0,
+  "n": "Flamengo",
+  "roster": [
+   "Arrascaeta",
+   "Bruno Henrique",
+   "Adriano",
+   "Gabigol",
+   "Everton Ribeiro"
+  ]
+ },
+ {
+  "id": 1,
+  "n": "Liverpool",
+  "roster": [
+   "Mohamed Salah",
+   "Roberto Firmino",
+   "Sadio Mané",
+   "Steven Gerrard",
+   "Virgil van Dijk"
+  ]
+ },
+ {
+  "id": 2,
+  "n": "Manchester City",
+  "roster": [
+   "Kevin De Bruyne",
+   "Sergio Agüero",
+   "David Silva",
+   "Vincent Kompany",
+   "Riyad Mahrez"
+  ]
+ },
+ {
+  "id": 3,
+  "n": "PSG",
+  "roster": [
+   "Kylian Mbappé",
+   "Ousmane Dembélé",
+   "Désiré Doué",
+   "Khvicha Kvaratskhelia",
+   "Achraf Hakimi"
+  ]
+ },
+ {
+  "id": 4,
+  "n": "Real Madrid",
+  "roster": [
+   "Karim Benzema",
+   "Cristiano Ronaldo",
+   "Gareth Bale",
+   "Luka Modrić",
+   "Toni Kroos"
+  ]
+ },
+ {
+  "id": 5,
+  "n": "Santos",
+  "roster": [
+   "Neymar",
+   "Robinho",
+   "Diego Ribas",
+   "Rodrygo",
+   "Benjamín Rollheiser"
+  ]
+ },
+ {
+  "id": 6,
+  "n": "Manchester United",
+  "roster": [
+   "Wayne Rooney",
+   "Ryan Giggs",
+   "Edwin van der Sar",
+   "Dimitar Berbatov",
+   "Carlos Tévez"
+  ]
+ },
+ {
+  "id": 7,
+  "n": "Atlético de Madrid",
+  "roster": [
+   "Saúl Ñíguez",
+   "Antoine Griezmann",
+   "Koke",
+   "Diego Godín",
+   "Jan Oblak"
+  ]
+ },
+ {
+  "id": 8,
+  "n": "Corinthians",
+  "roster": [
+   "Danilo",
+   "Jorge Henrique",
+   "Emerson Sheik",
+   "Paulinho",
+   "Alex"
+  ]
+ },
+ {
+  "id": 9,
+  "n": "Barcelona",
+  "roster": [
+   "Lionel Messi",
+   "Ronaldinho",
+   "Xavi",
+   "Luis Suárez",
+   "Andrés Iniesta"
+  ]
+ },
+ {
+  "id": 10,
+  "n": "Chelsea",
+  "roster": [
+   "Frank Lampard",
+   "Michael Ballack",
+   "Didier Drogba",
+   "Nicolas Anelka",
+   "Petr Čech"
+  ]
+ },
+ {
+  "id": 11,
+  "n": "Arsenal",
+  "roster": [
+   "Thierry Henry",
+   "Cesc Fàbregas",
+   "Martin Ødegaard",
+   "Theo Walcott",
+   "Gilberto Silva"
+  ]
+ },
+ {
+  "id": 12,
+  "n": "Milan",
+  "roster": [
+   "Kaká",
+   "Andriy Shevchenko",
+   "Clarence Seedorf",
+   "Filippo Inzaghi",
+   "Andrea Pirlo"
+  ]
+ },
+ {
+  "id": 13,
+  "n": "Inter de Milão",
+  "roster": [
+   "Diego Milito",
+   "Esteban Cambiasso",
+   "Javier Zanetti",
+   "Samuel Eto'o",
+   "Wesley Sneijder"
+  ]
+ },
+ {
+  "id": 14,
+  "n": "Juventus",
+  "roster": [
+   "Alessandro Del Piero",
+   "Gianluigi Buffon",
+   "Pavel Nedvěd",
+   "Giorgio Chiellini",
+   "David Trezeguet"
+  ]
+ },
+ {
+  "id": 15,
+  "n": "Napoli",
+  "roster": [
+   "Diego Maradona",
+   "Marek Hamšík",
+   "Edinson Cavani",
+   "Lorenzo Insigne",
+   "Careca"
+  ]
+ },
+ {
+  "id": 16,
+  "n": "Palmeiras",
+  "roster": [
+   "Vitor Roque",
+   "Raphael Veiga",
+   "Gustavo Gómez",
+   "Piquerez",
+   "Willian Bigode"
+  ]
+ },
+ {
+  "id": 17,
+  "n": "São Paulo",
+  "roster": [
+   "Amoroso",
+   "Luisão",
+   "Rogério Ceni",
+   "Hernanes",
+   "Raí"
+  ]
+ },
+ {
+  "id": 18,
+  "n": "Bayern de Munique",
+  "roster": [
+   "Philipp Lahm",
+   "Joshua Kimmich",
+   "Arjen Robben",
+   "Manuel Neuer",
+   "Harry Kane"
+  ]
+ },
+ {
+  "id": 19,
+  "n": "Borussia Dortmund",
+  "roster": [
+   "Mario Götze",
+   "Marco Reus",
+   "Robert Lewandowski",
+   "Mats Hummels",
+   "İlkay Gündoğan"
+  ]
+ },
+ {
+  "id": 20,
+  "n": "Al-Hilal",
+  "roster": [
+   "Salem Al-Dawsari",
+   "Sami Al-Jaber",
+   "Yasser Al-Qahtani",
+   "Youssef Al-Thunayan",
+   "Mohamed Al-Deayea"
+  ]
+ },
+ {
+  "id": 21,
+  "n": "Al-Ittihad",
+  "roster": [
+   "Mohammed Noor",
+   "Romarinho",
+   "N'Golo Kanté",
+   "Fabinho",
+   "Hamzah Idris"
+  ]
+ },
+ {
+  "id": 22,
+  "n": "Porto",
+  "roster": [
+   "Deco",
+   "Hulk",
+   "Radamel Falcao",
+   "Pepe",
+   "Vítor Baía"
+  ]
+ },
+ {
+  "id": 23,
+  "n": "Warriors",
+  "roster": [
+   "Stephen Curry",
+   "Klay Thompson",
+   "Kevin Durant",
+   "Draymond Green",
+   "Wilt Chamberlain"
+  ]
+ },
+ {
+  "id": 24,
+  "n": "Lakers",
+  "roster": [
+   "Higor Alexandre",
+   "Kobe Bryant",
+   "Anthony Davis",
+   "Shaquille O'Neal",
+   "Magic Johnson"
+  ]
+ },
+ {
+  "id": 25,
+  "n": "Heat",
+  "roster": [
+   "LeBron James",
+   "Dwyane Wade",
+   "Chris Bosh",
+   "Jimmy Butler",
+   "Alonzo Mourning"
+  ]
+ },
+ {
+  "id": 26,
+  "n": "Spurs",
+  "roster": [
+   "Tony Parker",
+   "Manu Ginóbili",
+   "Kawhi Leonard",
+   "Tim Duncan",
+   "David Robinson"
+  ]
+ },
+ {
+  "id": 27,
+  "n": "Celtics",
+  "roster": [
+   "Herik",
+   "Mateus Amaral",
+   "Jayson Tatum",
+   "Gordon Hayward",
+   "Fael Alves"
+  ]
+ },
+ {
+  "id": 28,
+  "n": "Mavericks",
+  "roster": [
+   "Luka Dončić",
+   "Renatin",
+   "Wesley",
+   "Dirk Nowitzki",
+   "DeAndre Jordan"
+  ]
+ },
+ {
+  "id": 29,
+  "n": "Knicks",
+  "roster": [
+   "Jalen Brunson",
+   "Guerin",
+   "Karl-Anthony Towns",
+   "Patrick Ewing",
+   "Carmelo Anthony"
+  ]
+ },
+ {
+  "id": 30,
+  "n": "Rockets",
+  "roster": [
+   "James Harden",
+   "Michael Jordan",
+   "Scottie Pippen",
+   "Hakeem Olajuwon",
+   "Yao Ming"
+  ]
+ },
+ {
+  "id": 31,
+  "n": "Pistons",
+  "roster": [
+   "Cade Cunningham",
+   "Jalen Duren",
+   "Isiah Thomas",
+   "Ben Wallace",
+   "Chauncey Billups"
+  ]
+ }
+]

@@ -1,0 +1,7 @@
+node_modules/
+.env
+npm-debug.log*
+
+# banco local em JSON (não versionar dados)
+data/*
+!data/.gitkeep
