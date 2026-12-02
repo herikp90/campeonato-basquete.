@@ -106,7 +106,9 @@ Erros sempre voltam em JSON `{ "error": "..." }` (o front depende disso).
 
 ## Supabase
 
-Fora do escopo nesta fase. Ver `docs/INSTRUCOES_OFICIAIS.md`.
+Os campeonatos (copa/br) vão para o Supabase quando o `.env` tem `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`
+(copie de `.env.example`). Antes, rode `supabase/schema.sql` no SQL Editor do projeto. Sem essas variáveis, tudo fica em memória.
+Temporada, liga e saves ainda ficam só em memória.
 
 ## Deploy
 

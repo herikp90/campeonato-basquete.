@@ -13,10 +13,13 @@ const TEAM_BY_ID = new Map(TEAMS.map(t => [t.id, t]));
 const PORT = process.env.PORT || 3000;
 const MAX_TOURNAMENTS = +process.env.MAX_TOURNAMENTS || 200;
 
-// Nesta fase o projeto é só front + back, sem banco externo (Supabase fora do escopo até nova autorização).
-// Estado em memória: salva sozinho enquanto o servidor está aberto; ao fechar, nada fica gravado.
-// (store.js e store-supabase.js continuam no repositório, mas não são usados.)
-const store = createMemoryStore({ max: MAX_TOURNAMENTS });
+// Campeonatos (copa/br): vão para o Supabase quando SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY estão no .env;
+// sem elas, ficam em memória (somem ao fechar o servidor).
+// Temporada, liga e saves continuam em memória (ainda não têm tabela no Supabase).
+const USE_SUPABASE = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const store = USE_SUPABASE
+  ? require('./store-supabase').createSupabaseStore()
+  : createMemoryStore({ max: MAX_TOURNAMENTS });
 let league = L.newLeague();
 const seasonStore = createMemoryStore({ max: 100 });
 const saves = [];   // saves anteriores (registro enquanto o servidor está aberto)
@@ -212,6 +215,6 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`Campeonato de Basquete rodando em http://localhost:${PORT} (em memória, sem banco)`));
+  app.listen(PORT, () => console.log(`Campeonato de Basquete rodando em http://localhost:${PORT} (campeonatos: ${USE_SUPABASE ? 'Supabase' : 'em memória'})`));
 }
 module.exports = app;
