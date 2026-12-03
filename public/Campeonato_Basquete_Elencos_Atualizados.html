@@ -129,7 +129,6 @@ tr.hi td:first-child{color:var(--ok);font-weight:800;box-shadow:inset 3px 0 0 va
 .empty:before{content:"";display:block;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(rgba(40,16,0,.7),rgba(40,16,0,.7)) center/2px 100% no-repeat,linear-gradient(rgba(40,16,0,.7),rgba(40,16,0,.7)) center/100% 2px no-repeat,radial-gradient(circle at 34% 28%,#ffb061,#ef6b0b 55%,#a83f00)}
 #up .card{margin-bottom:16px;box-shadow:inset 0 3px 0 var(--ac2),var(--shadow)}
 #up .card>h2:before{background:var(--ac2)}
-.ul{max-height:260px;overflow:auto}
 .ur{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
 .ur:last-child{border-bottom:0}
 .ur small{color:var(--mut);margin:0 4px}
@@ -233,15 +232,92 @@ td:nth-child(3){font-weight:800}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:640px){.hero{padding:22px 16px 16px;border-radius:22px}.hrow{flex-wrap:nowrap}.tabs{flex:1}}
 [hidden]{display:none!important}.offn{margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px dashed var(--bd);color:var(--mut);font-size:13px;background:var(--card)}
-#gp canvas{max-width:1240px;width:min(100%,calc((100vh - 210px)*1.6316))}</style></head><body><div class="wrap">
-<header class="hero">
-<svg class="court" viewBox="0 0 560 300" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="2" y="2" width="556" height="296"/><rect x="360" y="95" width="198" height="110"/><circle cx="360" cy="150" r="55"/><path d="M558 22H455A175 175 0 0 0 455 278H558"/><line x1="540" y1="128" x2="540" y2="172"/><circle cx="522" cy="150" r="9"/><line x1="280" y1="2" x2="280" y2="298"/><circle cx="280" cy="150" r="42"/></svg>
-<div class="hero-in"><div class="ball"><i></i><i></i></div><div class="ttl"><h1>Campeonato de Basquete</h1><div class="sub">Escolha o formato, faça o sorteio e simule. Em cada etapa você pode assistir a qualquer jogo, ao vivo, CPU x CPU.</div></div><div class="pill">32 times</div></div>
-<div class="hrow"><div class="tabs"><button id="tCopa" class="on">Copa do Mundo</button><button id="tBr">Brasileirão em 2 torneios</button><button id="tSea">Temporada</button></div><button id="thm" class="thm" aria-label="Alternar tema claro e escuro" title="Alternar tema">&#9680;</button></div>
-</header>
-<p class="offn" id="off" hidden>Sem servidor: rodando em modo demonstração. Torneios e Temporada ficam salvos só neste navegador.</p>
+#gp canvas{max-width:1240px;width:min(100%,calc((100vh - 210px)*1.6316))}
+/* ===== layout v5: dashboard com sidebar ===== */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:3px;padding:18px 12px 14px;overflow-y:auto;color:#fff;background:radial-gradient(280px 220px at 0 0,rgba(255,122,51,.22),transparent 70%),linear-gradient(180deg,#0a1030,#111a45 70%,#161a47);border-right:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 6px 10px}
+.bk{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(rgba(40,16,0,.75),rgba(40,16,0,.75)) center/2px 100% no-repeat,linear-gradient(rgba(40,16,0,.75),rgba(40,16,0,.75)) center/100% 2px no-repeat,radial-gradient(circle at 34% 28%,#ffb061,#ef6b0b 55%,#a83f00);box-shadow:inset -3px -4px 8px rgba(0,0,0,.3)}
+.brand b{display:block;font:800 22px/1 "Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.3px}
+.brand span{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,255,255,.62)}
+.side nav{display:flex;flex-direction:column;gap:3px}
+.nh{padding:16px 10px 6px;font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.side nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:11px;background:transparent;color:rgba(255,255,255,.78);font-weight:600;font-size:14.5px}
+.side nav button svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side nav button:hover:not(:disabled){background:rgba(255,255,255,.09);color:#fff;border-color:transparent}
+.side nav button.on,.side nav button.on:hover:not(:disabled){background:linear-gradient(135deg,#ff9248,#ff5a1a);color:#fff;box-shadow:0 8px 20px -10px rgba(255,90,26,.9)}
+.side nav button:focus-visible,.side .thm:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.sfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 6px 0;border-top:1px solid rgba(255,255,255,.1)}
+.sfoot .pill{font-size:16px;padding:6px 14px}
+.sfoot .thm{font-size:21px}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:12px 28px;background:var(--barbg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.tt{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;flex:1 1 260px;min-width:0}
+.top h1{font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:0;margin:0;color:var(--tx);font-weight:800}
+.top .st{margin-left:0;padding:6px 12px;font-size:13.5px}
+.top .bar{position:static;flex:0 1 auto;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top .bar:empty{display:none}
+.content{width:100%;max-width:1480px;padding:22px 28px 56px}
+.burger{display:none;flex:none;align-items:center;justify-content:center;width:42px;height:42px;padding:0}
+.burger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.scrim{display:none}
+.prog{height:8px;margin:8px 0 2px;border-radius:999px;background:var(--card2);border:1px solid var(--bd);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+/* listas de jogos: tudo visível, sem scroll interno, em 2 colunas quando cabe */
+.ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:8px 14px}
+.ul>.hint{grid-column:1/-1}
+.ul .ur,.ul .ur:last-child{padding:9px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card2)}
+.ur>span{min-width:0;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:0;bottom:0;z-index:40;width:260px;height:auto;transform:translateX(-104%);transition:transform .22s ease;box-shadow:none}
+ .nav-open .side{transform:none;box-shadow:0 0 60px rgba(0,0,0,.55)}
+ .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(3,6,20,.55);opacity:0;pointer-events:none;transition:opacity .22s}
+ .nav-open .scrim{opacity:1;pointer-events:auto}
+ .burger{display:inline-flex}
+ .top{padding:10px 14px;gap:10px}
+ .tt{flex:1 1 0}
+ .content{padding:16px 14px 40px}
+}
+@media (max-width:640px){
+ .top .bar{flex:1 1 100%}
+ .top .bar button{flex:1 1 auto}
+ .top .st{width:auto}
+}
+</style></head><body><div class="app" id="app">
+<aside class="side" id="side" aria-label="Navegação principal">
+<div class="brand"><i class="bk" aria-hidden="true"></i><div><b>Campeonato</b><span>de Basquete</span></div></div>
+<nav aria-label="Menu do jogo">
+<div class="nh">Modos de jogo</div>
+<button type="button" id="tCopa" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Copa do Mundo</span></button>
+<button type="button" id="tBr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h13l-2.5 4L18 12H5"/></svg><span>Brasileirão</span></button>
+<button type="button" id="tSea"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Temporada</span></button>
+<div class="nh">Competição</div>
+<button type="button" data-st="jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><span>Jogos</span></button>
+<button type="button" data-st="tabela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M2 20h20"/></svg><span>Classificação</span></button>
+<button type="button" data-st="copa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v4H3zM3 15h5v4H3zM16 10h5v4h-5zM8 7h3v10H8M11 12h5"/></svg><span>Copa</span></button>
+<button type="button" data-st="po"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Playoffs</span></button>
+<div class="nh">Gestão</div>
+<button type="button" data-st="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9M3 21h18"/></svg><span>Estatísticas</span></button>
+<button type="button" data-st="premios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><span>Prêmios</span></button>
+<button type="button" data-st="mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>Mercado e ano</span></button>
+<button type="button" data-st="elencos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Elencos</span></button>
+<button type="button" data-st="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></button>
+</nav>
+<div class="sfoot"><div class="pill">32 times</div><button id="thm" class="thm" aria-label="Alternar tema claro e escuro" title="Alternar tema">&#9680;</button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main">
+<header class="top">
+<button type="button" id="burger" class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="tt"><h1 id="ttl">Copa do Mundo</h1><span class="st" id="stat" aria-live="polite"></span></div>
 <div class="bar" id="bar" role="toolbar" aria-label="Ações do campeonato"></div>
+</header>
+<div class="content">
+<p class="offn" id="off" hidden>Sem servidor: rodando em modo demonstração. Torneios e Temporada ficam salvos só neste navegador.</p>
 <div id="up"></div><div id="out"><div class="grid"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></div></div>
+</div>
+</div>
 </div>
 <div id="gp"><div id="sb"><div class="t"><span id="gh"></span><span class="s" id="sa">0</span></div><div id="clock">1º tempo 6:00</div><div class="t r"><span class="s" id="sv">0</span><span id="gw"></span></div></div><canvas id="c" width="1240" height="760"></canvas><div class="gc"><button data-s="1">1x</button><button data-s="2">2x</button><button data-s="4">4x</button><button data-s="8">8x</button><button id="skip">Pular pro final</button><button id="back">Voltar ao campeonato</button></div></div>
 <script>
@@ -1230,7 +1306,7 @@ async function drawBr(){const o=await remote("/api/tournaments",{mode:"br"});if(
 const copaDone=()=>C.stage>=7,brDone=()=>!!(B.final&&B.final.res);
 function bar(){const S=mode=="copa"?C:B,done=mode=="copa"?copaDone():brDone();
  let st="";if(S.ready)st=mode=="copa"?(done?"Torneio encerrado":"Próxima: "+stageName[C.stage]):(B.played<30?`Rodada ${B.played}/30`:brDone()?"Torneio encerrado":"Grande final pendente");
- $("#bar").innerHTML=`<button class="pri" id="bD" ${busy?"disabled":""}>${S.ready?"Sortear de novo":"Sortear"}</button><button id="bN" ${!S.ready||done||busy?"disabled":""}>${mode=="br"&&B.played==30?"Simular grande final":"Próxima etapa"}</button><button id="bA" ${!S.ready||done||busy?"disabled":""}>Simular tudo</button><span class="st" aria-live="polite">${st}</span>`;
+ $("#bar").innerHTML=`<button class="pri" id="bD" ${busy?"disabled":""}>${S.ready?"Sortear de novo":"Sortear"}</button><button id="bN" ${!S.ready||done||busy?"disabled":""}>${mode=="br"&&B.played==30?"Simular grande final":"Próxima etapa"}</button><button id="bA" ${!S.ready||done||busy?"disabled":""}>Simular tudo</button>`;$("#stat").textContent=st;
  $("#bD").onclick=()=>mode=="copa"?drawCopa():drawBr();
  $("#bN").onclick=async()=>{await remote(`/api/tournaments/${S.id}/step`);render()};
  $("#bA").onclick=async()=>{await remote(`/api/tournaments/${S.id}/simulate`);render()}}
@@ -1739,17 +1815,35 @@ function seaHTML(){
  const S=cur(),lg=SE.lg;
  let h=`<div class="card"><h2>Temporada ${lg.year} <small>ciclo ${lg.config.startYear}–${lg.config.endYear}</small></h2>`;
  if(!S){
-  h+=archived()?`<p class="hint">A temporada de ${lg.year} já foi encerrada. Vá em “Mercado e ano” para avançar.</p>`:`<p class="hint">Nenhuma temporada em andamento. Liga de ${lg.config.regularSeasonGames} rodadas, Copa intercalada e playoffs.</p><div class="bar2"><button class="pri" data-sa="new" ${dis()}>Criar temporada ${lg.year}</button></div>`;
+  h+=archived()?`<p class="hint">A temporada de ${lg.year} já foi encerrada. Vá em “Mercado e ano” para avançar.</p>`:`<p class="hint">Nenhuma temporada em andamento. Liga de ${lg.config.regularSeasonGames} rodadas, Copa intercalada e playoffs. Use o botão no topo para criar.</p>`;
  }else if(S.champion==null){
-  h+=`<div class="bar2"><button class="pri" data-sa="step" ${dis()}>Próxima etapa</button>${S.po?"":`<button data-sa="toPO" ${dis()}>Simular até os playoffs</button>`}<button data-sa="all" ${dis()}>Simular tudo</button><span class="st" aria-live="polite">${esc(SE.prog||(SE.sum&&SE.sum.next?SE.sum.next.label:""))}</span></div>`;
+  const tot=S.calendar.length,pc=tot?Math.round(100*S.cursor/tot):0;
+  h+=`<p class="hint">Etapa ${S.cursor} de ${tot} · ${pc}% da temporada</p><div class="prog" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div>`;
  }else{
-  h+=`<div class="champ">Campeão ${S.year}: ${esc(tm(S.champion).n)}</div><p class="hint">Vice: ${esc(tm(S.runnerUp).n)}${S.cupChampion!=null?" · Campeão da Copa: "+esc(tm(S.cupChampion).n):""}</p>`+(S.awardsDone?"":`<div class="bar2"><button class="pri" data-sa="tab" data-t="premios">Escolher os prêmios</button></div>`);
+  h+=`<div class="champ">Campeão ${S.year}: ${esc(tm(S.champion).n)}</div><p class="hint">Vice: ${esc(tm(S.runnerUp).n)}${S.cupChampion!=null?" · Campeão da Copa: "+esc(tm(S.cupChampion).n):""}</p>`;
  }
- h+=`</div><div class="stt">`+TABS.map(([k,n])=>`<button class="stb ${SE.tab===k?"on":""}" data-sa="tab" data-t="${k}">${n}</button>`).join("")+`</div>`;
+ h+=`</div>`;
  const need=["jogos","tabela","copa","po","stats","premios"].includes(SE.tab);
  if(need&&!S)h+=`<div class="empty">Crie a temporada para ver esta tela.</div>`;
  else h+={jogos:()=>vJogos(S),tabela:()=>vTabela(S),copa:()=>vCopa(S),po:()=>vPO(S),stats:()=>vStats(S),premios:()=>vPremios(S),mercado:()=>vMercado(S),elencos:()=>vElencos(),hist:()=>vHist()}[SE.tab]();
  return h;
+}
+
+function seaActions(){
+ const S=cur(),lg=SE.lg;if(!lg)return"";
+ if(!S)return archived()?`<button class="pri" data-sa="tab" data-t="mercado" ${dis()}>Ir para Mercado e ano</button>`:`<button class="pri" data-sa="new" ${dis()}>Criar temporada ${lg.year}</button>`;
+ if(S.champion==null)return `<button class="pri" data-sa="step" ${dis()}>Próxima etapa</button>${S.po?"":`<button data-sa="toPO" ${dis()}>Simular até os playoffs</button>`}<button data-sa="all" ${dis()}>Simular tudo</button>`;
+ return S.awardsDone?"":`<button class="pri" data-sa="tab" data-t="premios" ${dis()}>Escolher os prêmios</button>`;
+}
+function chrome(){
+ const t=document.getElementById("ttl"),s=document.getElementById("stat");
+ if(mode==="sea"){
+  t.textContent=(TABS.find(x=>x[0]===SE.tab)||[0,"Temporada"])[1];
+  const lg=SE.lg,S=cur();let st="";
+  if(lg){st="Temporada "+lg.year;const x=SE.prog||(SE.sum&&SE.sum.next?SE.sum.next.label:"");if(S&&S.champion!=null)st+=" · encerrada";else if(x)st+=" · "+x}
+  s.textContent=st;
+ }else t.textContent=mode==="copa"?"Copa do Mundo":"Brasileirão em 2 torneios";
+ document.querySelectorAll("#side [data-st]").forEach(b=>{const on=mode==="sea"&&SE.tab===b.dataset.st;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
 }
 
 /* ---- integração com o render e as abas existentes ---- */
@@ -1757,15 +1851,26 @@ const _render=render;
 render=function(){
  const ts=document.getElementById("tSea");
  if(mode==="sea"){
-  document.getElementById("bar").innerHTML="";document.getElementById("up").innerHTML="";
+  document.getElementById("bar").innerHTML=seaActions();document.getElementById("up").innerHTML="";
   document.getElementById("out").innerHTML=`<div class="sea">${seaHTML()}</div>`;
   const sel=document.getElementById("sScope");if(sel)sel.value=SE.scope;
   document.getElementById("tCopa").className="";document.getElementById("tBr").className="";
   document.getElementById("tCopa").setAttribute("aria-pressed","false");document.getElementById("tBr").setAttribute("aria-pressed","false");
  }else _render();
  ts.className=mode==="sea"?"on":"";ts.setAttribute("aria-pressed",mode==="sea");
+ chrome();
 };
 document.getElementById("tSea").onclick=()=>{mode="sea";render();enter()};
+const appEl=document.getElementById("app"),burger=document.getElementById("burger");
+const navOpen=o=>{appEl.classList.toggle("nav-open",o);burger.setAttribute("aria-expanded",String(o))};
+burger.onclick=()=>navOpen(!appEl.classList.contains("nav-open"));
+document.getElementById("scrim").onclick=()=>navOpen(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")navOpen(false)});
+document.getElementById("side").addEventListener("click",e=>{if(e.target.closest("button"))navOpen(false)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b||(SE.busy&&mode==="sea"))return;
+ SE.tab=b.dataset.st;
+ if(mode!=="sea"){mode="sea";render();enter();if(SE.loaded)go(tabData);return}
+ go(tabData)});
 const st=document.createElement("style");
 st.textContent=`.sea .stt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.sea .stb{padding:8px 12px;font-size:13px}.sea .stb.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .sea .bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.sea .bar2 .st{color:var(--mut);font-size:14px}.sea .hint{color:var(--mut);font-size:14px;margin:4px 0 8px}
